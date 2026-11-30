@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090c">
+<meta name="description" content="CICAN SitePilot helps small businesses understand website performance, accessibility and search optimisation with clear, practical reports.">
+<title>CICAN SitePilot — See what your website needs</title>
+<style>
+:root{color-scheme:dark;--bg:#08090c;--panel:#11141b;--line:#252b36;--muted:#a3adbd;--white:#f7f9fc;--accent:#b9f36b;--blue:#8eb8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#1d2b24 0,transparent 42%),var(--bg);color:var(--white);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 24px}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{font-weight:850;letter-spacing:.16em}.brand span{color:var(--accent)}.nav small{color:var(--muted)}.hero{padding:82px 0 56px;max-width:850px}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.19em;font-weight:800}.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.055em;margin:18px 0}.hero p{color:var(--muted);font-size:19px;max-width:650px}.panel{background:linear-gradient(145deg,#171c25,#0e1117);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 22px 80px #0007}.audit{display:flex;gap:10px;margin-top:26px}.audit input{min-width:0;flex:1;background:#080b10;border:1px solid #343c49;border-radius:12px;color:white;padding:16px;font-size:16px;outline:none}.audit input:focus{border-color:var(--accent)}button{border:0;border-radius:12px;background:var(--accent);color:#10150a;font-weight:850;padding:0 22px;font-size:15px;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.hint{font-size:12px;color:var(--muted);margin-top:12px}.status{margin-top:16px;color:var(--blue);min-height:24px}.results{display:none;margin-top:20px}.scores{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.score{background:#090c11;border:1px solid var(--line);border-radius:14px;padding:15px}.score b{font-size:28px;display:block}.score small{color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.metric{border-top:1px solid var(--line);padding:12px 0;color:var(--muted)}.metric b{color:var(--white);display:block}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:40px 0 80px}.feature{padding:22px;background:#10141b;border:1px solid var(--line);border-radius:17px}.feature .icon{color:var(--accent);font-size:22px}.feature h3{margin:10px 0 5px}.feature p{margin:0;color:var(--muted);font-size:14px}.section-title{font-size:28px;letter-spacing:-.03em}.footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:700px){.hero{padding:58px 0 38px}.audit{flex-direction:column}.audit button{padding:16px}.scores{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr;margin-bottom:50px}.metrics{grid-template-columns:1fr}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="nav"><div class="brand">CICAN<span>.</span>TOOLS</div><small>PRODUCT 001 / SITEPILOT</small></header>
+<main>
+<section class="hero">
+<div class="eyebrow">A CLEARER VIEW OF YOUR WEBSITE</div>
+<h1>See what your website needs.</h1>
+<p>Understand your website's speed, accessibility, best-practice and search signals. Get a clear report and practical next steps — without the agency jargon.</p>
+<div class="panel">
+<strong>Run a free website check</strong>
+<form class="audit" id="auditForm">
+<input id="url" type="url" placeholder="https://yourwebsite.com" aria-label="Website URL" required>
+<button id="run" type="submit">Check website ↗</button>
+</form>
+<div class="hint">Powered by Google PageSpeed Insights. Your audit runs when you submit a valid public URL.</div>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<div class="results" id="results">
+<h2>Website overview</h2>
+<div class="scores" id="scores"></div>
+<div class="metrics" id="metrics"></div>
+<p class="hint">These scores are automated lab measurements. They are diagnostic signals, not a guarantee of search ranking.</p>
+</div>
+</div>
+</section>
+<section>
+<h2 class="section-title">Useful insight. No unnecessary complexity.</h2>
+<div class="grid">
+<article class="feature"><div class="icon">◉</div><h3>Performance</h3><p>See how quickly your pages load and where delays may be coming from.</p></article>
+<article class="feature"><div class="icon">◎</div><h3>Accessibility</h3><p>Spot common barriers that can make a website harder to use.</p></article>
+<article class="feature"><div class="icon">⌕</div><h3>SEO signals</h3><p>Review Lighthouse SEO checks and identify practical improvements.</p></article>
+</div>
+</section>
+<section class="panel" style="margin-bottom:70px">
+<div class="eyebrow">OUR APPROACH</div><h2 style="font-size:30px;margin:10px 0">A report you can actually understand.</h2>
+<p style="color:var(--muted);max-width:700px">SitePilot is being built for freelancers and small businesses that need straightforward website diagnostics. We are starting with a free audit and will only introduce paid features when they provide clear additional value.</p>
+</section>
+</main>
+<footer class="footer"><span>© <span id="year"></span> CICAN TOOLS</span><span>Independent website diagnostics · Privacy-conscious by design</span></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+$('year').textContent=new Date().getFullYear();
+const labels={performance:'Performance',accessibility:'Accessibility',bestPractices:'Best practices',seo:'SEO'};
+const metricLabels=[['first-contentful-paint','First Contentful Paint'],['largest-contentful-paint','Largest Contentful Paint'],['total-blocking-time','Total Blocking Time'],['cumulative-layout-shift','Cumulative Layout Shift'],['speed-index','Speed Index'],['interactive','Time to Interactive']];
+function score(v){return typeof v==='number'?Math.round(v*100):'—'}
+function fmt(v){if(v==null)return'—';return v.displayValue||String(v.numericValue??'—')}
+$('auditForm').addEventListener('submit',async e=>{
+ e.preventDefault();const raw=$('url').value.trim();let u;
+ try{u=new URL(raw);if(!['http:','https:'].includes(u.protocol))throw Error()}catch{$('status').textContent='Enter a valid website address beginning with https://';return}
+ const btn=$('run');btn.disabled=true;btn.textContent='Checking…';$('status').textContent='Running Google Lighthouse checks. This may take up to a minute.';$('results').style.display='none';
+ try{
+  const endpoint='https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url='+encodeURIComponent(u.href)+'&category=PERFORMANCE&category=ACCESSIBILITY&category=BEST_PRACTICES&category=SEO';
+  const res=await fetch(endpoint);if(!res.ok){const detail=await res.json().catch(()=>({}));throw Error(detail.error?.message||'The audit service could not complete this request. Try again shortly.')}
+  const data=await res.json();const cats=data.lighthouseResult?.categories||{};const audits=data.lighthouseResult?.audits||{};
+  $('scores').innerHTML=Object.entries(labels).map(([k,label])=>'<div class="score"><b>'+score(cats[k]?.score)+'</b><small>'+label+'</small></div>').join('');
+  $('metrics').innerHTML=metricLabels.map(([k,label])=>'<div class="metric">'+label+'<b>'+fmt(audits[k])+'</b></div>').join('');
+  $('results').style.display='block';$('status').textContent='Audit complete for '+u.hostname+'.';
+ }catch(err){$('status').textContent=err.message||'Something went wrong. Please try again.'}
+ finally{btn.disabled=false;btn.textContent='Check website ↗'}
+});
+</script>
+</body></html>
