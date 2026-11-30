@@ -64,11 +64,11 @@ $('auditForm').addEventListener('submit',async e=>{
  try{u=new URL(raw);if(!['http:','https:'].includes(u.protocol))throw Error()}catch{$('status').textContent='Enter a valid website address beginning with https://';return}
  const btn=$('run');btn.disabled=true;btn.textContent='Checking…';$('status').textContent='Running Google Lighthouse checks. This may take up to a minute.';$('results').style.display='none';
  try{
-  const endpoint='https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url='+encodeURIComponent(u.href)+'&category=PERFORMANCE&category=ACCESSIBILITY&category=BEST_PRACTICES&category=SEO';
-  const res=await fetch(endpoint);if(!res.ok){const detail=await res.json().catch(()=>({}));throw Error(detail.error?.message||'The audit service could not complete this request. Try again shortly.')}
-  const data=await res.json();const cats=data.lighthouseResult?.categories||{};const audits=data.lighthouseResult?.audits||{};
-  $('scores').innerHTML=Object.entries(labels).map(([k,label])=>'<div class="score"><b>'+score(cats[k]?.score)+'</b><small>'+label+'</small></div>').join('');
-  $('metrics').innerHTML=metricLabels.map(([k,label])=>'<div class="metric">'+label+'<b>'+fmt(audits[k])+'</b></div>').join('');
+  const res=await fetch('/api/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u.href})});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok)throw Error(data.error||'The audit service could not complete this request. Try again shortly.');
+  $('scores').innerHTML=Object.entries(labels).map(([k,label])=>'<div class="score"><b>'+ (data.scores?.[k]??'—') +'</b><small>'+label+'</small></div>').join('');
+  $('metrics').innerHTML=metricLabels.map(([k,label])=>'<div class="metric">'+label+'<b>'+ (data.metrics?.[k]?.displayValue||'—') +'</b></div>').join('');
   $('results').style.display='block';$('status').textContent='Audit complete for '+u.hostname+'.';
  }catch(err){$('status').textContent=err.message||'Something went wrong. Please try again.'}
  finally{btn.disabled=false;btn.textContent='Check website ↗'}
