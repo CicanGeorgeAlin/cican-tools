@@ -2,6 +2,10 @@
 
 This project uses Cloudflare Workers with static assets. GitHub Pages alone cannot serve the `/api/audit` Worker route.
 
+## Recommended deployment route
+
+For a no-terminal GitHub connection, follow [CLOUDFLARE-SETUP.md](CLOUDFLARE-SETUP.md). Cloudflare Workers Builds can connect the repository and automatically deploy on pushes. The remaining sections below describe the underlying configuration and checks.
+
 ## 1. Prerequisites
 
 - A Cloudflare account with Workers enabled.
