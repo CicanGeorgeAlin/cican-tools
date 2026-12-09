@@ -31,6 +31,6 @@ Recommended: follow [CLOUDFLARE-SETUP.md](CLOUDFLARE-SETUP.md) to connect GitHub
 
 The static site is served from `public/`; the Worker entry point is `worker.js`. Wrangler deploys both together.
 
-Run the automated Worker tests with `npm test`. GitHub Actions runs these tests on pushes and pull requests. The tests cover request methods, origin checks, missing/denied rate limiting, invalid targets, optional API-key behaviour, Lighthouse response mapping and static asset forwarding.
+Run the automated Worker tests with `npm test`. GitHub Actions runs these tests, checks Worker syntax and validates the Wrangler deployment configuration with a dry run on pushes and pull requests. The tests cover request methods, origin checks, missing/denied rate limiting, invalid targets, optional API-key behaviour, Lighthouse response mapping and static asset forwarding.
 
 Do not add API keys, Cloudflare tokens, passwords or other secrets to source files, commits, issues or screenshots.
