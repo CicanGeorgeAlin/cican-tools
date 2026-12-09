@@ -34,18 +34,23 @@ A correct build should show the repository's pinned Wrangler version (currently 
 
 After a successful build, Cloudflare displays a `workers.dev` URL for the Worker. Open it and confirm the SitePilot page loads over HTTPS.
 
-## Optional PageSpeed API key
+## Configure a project-specific PageSpeed API key
 
-For initial low-volume tests, do not add a key. Google documents that the PageSpeed Insights API can be used without one, though a key is recommended for frequent automated queries.
+The first live audit exposed the shared unauthenticated PageSpeed quota. Google documents that the API can be called without a key, but recommends a key for frequent or automated queries. A key associates requests with your own Google Cloud project so you can inspect that project's quota and usage.
 
-If you later choose to add a key:
-1. Open the deployed `cican-tools` Worker in Cloudflare.
-2. Open **Settings → Variables and Secrets**.
-3. Add a secret named `PAGESPEED_API_KEY`.
-4. Paste the key into the secret field and save.
-5. Redeploy if Cloudflare asks you to.
+1. Open the [Google Cloud Console](https://console.cloud.google.com/).
+2. Create or select a Google Cloud project that you control.
+3. In **APIs & Services → Library**, find and enable **PageSpeed Insights API**.
+4. In **APIs & Services → Credentials**, create an API key.
+5. Restrict the key to the **PageSpeed Insights API** using API restrictions. Keep the key private.
+6. Open **APIs & Services → PageSpeed Insights API → Quotas & System Limits** to inspect the project's daily and rate limits. Google notes that some API quotas may be low until billing is enabled; check the console's current requirements before enabling billing or changing limits.
+7. In Cloudflare, open the deployed cican-tools Worker → **Settings → Variables and Secrets**.
+8. Add a **Secret** named PAGESPEED_API_KEY and paste the key as its value.
+9. Save. If Cloudflare prompts for a deployment, deploy the Worker again.
 
-Never put the key in GitHub, source code, a public issue or this documentation.
+Never put the key in GitHub, source code, a public issue or this documentation. Never paste the secret into ChatGPT or send it in a screenshot.
+
+A project-specific key does not guarantee unlimited requests. Check actual usage and quota in Google Cloud, and only request a quota increase if expected traffic justifies it. A quota increase can increase potential usage and cost; use budget alerts and a conservative daily cap if available.
 
 ## What to send back
 
