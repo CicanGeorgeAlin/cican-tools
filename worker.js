@@ -58,8 +58,13 @@ export default {
           if (new URL(origin).host !== url.host) return json({ error: "Cross-origin requests are not allowed." }, 403);
         } catch { return json({ error: "Invalid request origin." }, 403); }
       }
-      if (!env.PAGESPEED_API_KEY) {
-        return json({ error: "The audit service is not configured yet. The site administrator must add the PageSpeed API key in Cloudflare." }, 503);
+      if (!env.SITEPILOT_LIMITER) {
+        return json({ error: "The audit service is not configured with its request protection. Please try again later." }, 503);
+      }
+      const clientIp = request.headers.get("CF-Connecting-IP") || "unknown-client";
+      const limit = await env.SITEPILOT_LIMITER.limit({ key: clientIp });
+      if (!limit.success) {
+        return json({ error: "Too many website checks from this connection. Please wait one minute and try again." }, 429);
       }
       let body;
       try { body = await request.json(); } catch { return json({ error: "Invalid request body." }, 400); }
@@ -69,7 +74,7 @@ export default {
       }
       const api = new URL("https://www.googleapis.com/pagespeedonline/v5/runPagespeed");
       api.searchParams.set("url", target);
-      api.searchParams.set("key", env.PAGESPEED_API_KEY);
+      if (env.PAGESPEED_API_KEY) api.searchParams.set("key", env.PAGESPEED_API_KEY);
       for (const category of ALLOWED_CATEGORIES) api.searchParams.append("category", category);
       try {
         const upstream = await fetch(api.toString(), { headers: { "Accept": "application/json" } });
