@@ -22,7 +22,7 @@ This is the recommended deployment route. Cloudflare Workers Builds can connect 
 9. Leave the build command empty; use `npx wrangler deploy` as the deploy command.
 10. Save and deploy.
 
-Cloudflare should read `wrangler.toml`, create the configured static asset and rate-limit bindings, and deploy the Worker. If Cloudflare reports a rate-limit namespace conflict, stop and report the exact error; do not randomly change production settings.
+Cloudflare should read `wrangler.toml`, create the configured static asset and rate-limit bindings, and deploy the Worker. Keep the default `workers.dev` subdomain enabled: **you do not need to buy or connect a custom domain for this first deployment**. Cloudflare provides a `workers.dev` subdomain for getting started. If Cloudflare reports a rate-limit namespace conflict, stop and report the exact error; do not randomly change production settings.
 
 ## Find the test URL
 
