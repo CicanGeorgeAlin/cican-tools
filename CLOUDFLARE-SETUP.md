@@ -6,7 +6,7 @@ This is the recommended deployment route. Cloudflare Workers Builds can connect 
 
 - Sign in to your Cloudflare account.
 - Make sure you can administer your GitHub repository `CicanGeorgeAlin/cican-tools`.
-- This project is already prepared with `wrangler.toml`, a pinned Wrangler version, a public asset directory and a Worker rate-limit binding.
+- This project is prepared with `wrangler.toml`, `worker.js`, the `public/` asset directory, a pinned Wrangler version in `package.json`, and a Worker rate-limit binding.
 - A PageSpeed API key is optional for the first low-volume test.
 
 ## Connect the repository
@@ -19,10 +19,16 @@ This is the recommended deployment route. Cloudflare Workers Builds can connect 
 6. Select the `cican-tools` repository and the `main` branch.
 7. Confirm the Worker name is **cican-tools**. It must match the `name` field in `wrangler.toml`.
 8. Use the repository root as the root directory.
-9. Leave the build command empty; use `npx wrangler deploy` as the deploy command.
-10. Save and deploy.
+9. Set the **build command** to `npm install` so Cloudflare installs the Wrangler version pinned in `package.json`.
+10. Set the **deploy command** to `npm run deploy`.
+11. Keep the root directory as `/`.
+12. Save and deploy.
 
-Cloudflare should read `wrangler.toml`, create the configured static asset and rate-limit bindings, and deploy the Worker. Keep the default `workers.dev` subdomain enabled: **you do not need to buy or connect a custom domain for this first deployment**. Cloudflare provides a `workers.dev` subdomain for getting started. If Cloudflare reports a rate-limit namespace conflict, stop and report the exact error; do not randomly change production settings.
+Cloudflare should install the repository dependencies, read `wrangler.toml`, use `worker.js` as the Worker entry point, serve static assets from `public/`, create the configured rate-limit binding, and deploy the Worker. If the build log instead says **Framework: Static**, chooses the repository root (`.`) as the output directory, or creates a new `wrangler.jsonc`, stop: that is not the intended configuration. Keep the default `workers.dev` subdomain enabled: **you do not need to buy or connect a custom domain for this first deployment**. Cloudflare provides a `workers.dev` subdomain for getting started. If Cloudflare reports a rate-limit namespace conflict, stop and report the exact error; do not randomly change production settings.
+
+## Check the build log before accepting deployment
+
+A correct build should show the repository's pinned Wrangler version (currently `4.172.1`) and should deploy from the checked-in `wrangler.toml`. It must not auto-detect a generic Static project or upload the repository root as the assets directory. Confirm the deployment version changes from the previous active version before testing the URL.
 
 ## Find the test URL
 
