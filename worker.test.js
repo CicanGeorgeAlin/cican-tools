@@ -133,6 +133,29 @@ test("returns Lighthouse scores without requiring an API key", async () => {
   }
 });
 
+test("returns a clear setup message when Google PageSpeed quota is exhausted", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(JSON.stringify({
+    error: { message: "Quota exceeded for quota metric 'Queries' and limit 'Queries per day'." }
+  }), { status: 429, headers: { "Content-Type": "application/json" } });
+  try {
+    const response = await worker.fetch(
+      makeRequest("/api/audit", {
+        method: "POST",
+        headers: { Origin: "https://sitepilot.example", "Content-Type": "application/json" },
+        body: JSON.stringify({ url: "https://example.com/" })
+      }),
+      makeEnv()
+    );
+    assert.equal(response.status, 429);
+    const data = await response.json();
+    assert.match(data.error, /project-specific PageSpeed API key/i);
+    assert.match(data.error, /PAGESPEED_API_KEY/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test("uses a configured API key without exposing it in the response", async () => {
   const originalFetch = globalThis.fetch;
   let requestedUrl;
