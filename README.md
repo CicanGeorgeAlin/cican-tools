@@ -27,8 +27,10 @@ Follow [DEPLOYMENT.md](DEPLOYMENT.md). A PageSpeed API key is optional for initi
 - Rate limits are approximate and local to Cloudflare locations.
 - No claim is made that the service has been independently security-audited or load-tested.
 
-## Development
+## Development and tests
 
 The static site is served from `public/`; the Worker entry point is `worker.js`. Wrangler deploys both together.
+
+Run the automated Worker tests with `npm test`. GitHub Actions runs these tests on pushes and pull requests. The tests cover request methods, origin checks, missing/denied rate limiting, invalid targets, optional API-key behaviour, Lighthouse response mapping and static asset forwarding.
 
 Do not add API keys, Cloudflare tokens, passwords or other secrets to source files, commits, issues or screenshots.
