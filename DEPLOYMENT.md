@@ -39,7 +39,18 @@ npx wrangler deploy
 
 Follow Wrangler's output for the deployed Worker URL. The frontend calls the relative path `POST /api/audit`, so the static assets and Worker must share that origin.
 
-## 5. Production verification
+## 5. Automated tests
+
+Run the repository's built-in Node.js test suite before deployment:
+
+```bash
+npm test
+node --check worker.js
+```
+
+GitHub Actions also runs these checks on pushes and pull requests.
+
+## 6. Production verification
 
 After deployment, verify all of the following:
 
@@ -53,7 +64,7 @@ After deployment, verify all of the following:
 
 Only after these checks pass should CICAN Marketing Lab describe SitePilot as a live tool. Until then, label it as a prototype / in development.
 
-## 6. Important limitations
+## 7. Important limitations
 
 - Rate limiting is approximate and per Cloudflare location, not a strict global quota.
 - The URL checks are defensive validation, not a complete guarantee against every DNS or upstream network edge case.
