@@ -80,8 +80,16 @@ export default {
         const upstream = await fetch(api.toString(), { headers: { "Accept": "application/json" } });
         const payload = await upstream.json().catch(() => ({}));
         if (!upstream.ok) {
-          const message = payload?.error?.message || "Google PageSpeed could not complete this audit.";
-          const status = upstream.status === 429 ? 429 : upstream.status === 400 ? 400 : 502;
+          const googleMessage = payload?.error?.message || "";
+          const quotaExceeded = upstream.status === 429 ||
+            /quota exceeded|queries per day|resource_exhausted|rate_limit_exceeded/i.test(googleMessage);
+          if (quotaExceeded) {
+            return json({
+              error: "Google PageSpeed has reached the daily or rate quota for its API project. Configure a project-specific PageSpeed API key in Cloudflare as PAGESPEED_API_KEY, check that project's quota, and try again when capacity is available."
+            }, 429);
+          }
+          const message = googleMessage || "Google PageSpeed could not complete this audit.";
+          const status = upstream.status === 400 ? 400 : 502;
           return json({ error: message }, status);
         }
         const lighthouse = payload.lighthouseResult || {};
