@@ -15,7 +15,7 @@ The audit form calls the same-origin endpoint `POST /api/audit`. It will not wor
 
 ## Deployment
 
-Follow [DEPLOYMENT.md](DEPLOYMENT.md). A PageSpeed API key is optional for initial low-volume testing, but Google recommends a key for frequent automated queries. Never commit a key to this repository. The Worker rate-limits each connecting IP to five requests per minute per Cloudflare location; this is approximate protection, not a strict global quota.
+Recommended: follow [CLOUDFLARE-SETUP.md](CLOUDFLARE-SETUP.md) to connect GitHub directly to Cloudflare Workers Builds without using a local terminal. The [technical deployment checklist](DEPLOYMENT.md) is also available. A PageSpeed API key is optional for initial low-volume testing, but Google recommends a key for frequent automated queries. Never commit a key to this repository. The Worker rate-limits each connecting IP to five requests per minute per Cloudflare location; this is approximate protection, not a strict global quota.
 
 ## Scope and limitations
 
