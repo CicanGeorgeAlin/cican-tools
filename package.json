@@ -1,0 +1,8 @@
+{
+  "name": "cican-sitepilot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
