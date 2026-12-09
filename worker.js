@@ -22,14 +22,26 @@ function json(data, status = 200) {
 function isPublicWebUrl(value) {
   try {
     const u = new URL(value);
-    if (!["http:", "https:"].includes(u.protocol)) return false;
-    const host = u.hostname.toLowerCase();
+    if (!["http:", "https:"].includes(u.protocol) || u.username || u.password) return false;
+    if (u.port && !["80", "443"].includes(u.port)) return false;
+    const host = u.hostname.toLowerCase().replace(/\.$/, "");
     if (!host || host === "localhost" || host.endsWith(".localhost") ||
-        host.endsWith(".local") || host === "0.0.0.0" ||
-        host === "127.0.0.1" || host === "::1" ||
-        /^10\./.test(host) || /^192\.168\./.test(host) ||
-        /^172\.(1[6-9]|2\d|3[01])\./.test(host)) return false;
-    return true;
+        host.endsWith(".local") || host.endsWith(".internal") ||
+        host.endsWith(".test") || host.endsWith(".invalid") ||
+        host.endsWith(".example") || host.startsWith("[")) return false;
+    const parts = host.split(".");
+    if (parts.length === 4 && parts.every(part => /^\d{1,3}$/.test(part) && Number(part) <= 255)) {
+      const [a, b] = parts.map(Number);
+      if (a === 0 || a === 10 || a === 127 || a >= 224 ||
+          (a === 100 && b >= 64 && b <= 127) ||
+          (a === 169 && b === 254) ||
+          (a === 172 && b >= 16 && b <= 31) ||
+          (a === 192 && (b === 0 || b === 168)) ||
+          (a === 198 && (b === 18 || b === 19)) ||
+          (a === 203 && b === 0)) return false;
+      return true;
+    }
+    return host.includes(".");
   } catch {
     return false;
   }
