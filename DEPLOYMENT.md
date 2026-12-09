@@ -63,3 +63,9 @@ Only after these checks pass should CICAN Marketing Lab describe SitePilot as a 
 - Configuration: `wrangler.toml`.
 
 This checklist documents the intended deployment path; it does not mean that a Cloudflare deployment, API key, rate limit or production test has already been completed.
+
+## Additional input-safety checks
+
+The audit form builds result elements with DOM APIs and assigns API-returned values through `textContent`, rather than concatenating those values into HTML. This reduces the risk of interpreting returned text as markup.
+
+The Worker rejects URLs with embedded credentials, non-web protocols, non-standard ports, common private/reserved IPv4 ranges, IPv6 literal hosts and common local-only hostnames. These checks are defensive input validation, not a complete guarantee against every DNS or upstream network edge case. Keep platform-level abuse protection enabled and test the rejection cases before public release.
