@@ -55,14 +55,7 @@ a{color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 24px}.nav{height:76
 <script>
 const $=id=>document.getElementById(id);
 $('year').textContent=new Date().getFullYear();
-const labels={performance:'Performance',accessibility:'Accessibility',bestPractices:'Best practices',seo:'SEO'};
-const metricLabels=[['first-contentful-paint','First Contentful Paint'],['largest-contentful-paint','Largest Contentful Paint'],['total-blocking-time','Total Blocking Time'],['cumulative-layout-shift','Cumulative Layout Shift'],['speed-index','Speed Index'],['interactive','Time to Interactive']];
-function addResult(container,className,label,value){
- const item=document.createElement('div');item.className=className;
- const heading=document.createElement(className==='score'?'small':'span');
- const result=document.createElement('b');
- if(className==='score'){result.textContent=value==null?'—':String(value);heading.textContent=label;item.append(result,heading);}
- else{heading.textContent=label;result.textContent=value||'—';item.append(h$('auditForm').addEventListener('submit',e=>{
+$('auditForm').addEventListener('submit',e=>{
  e.preventDefault();
  const raw=$('url').value.trim();
  let target;
